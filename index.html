@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CourtsideView Growth Assistant</title>
+    <link rel="stylesheet" href="./growth.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">CourtsideView Social CRM</p>
+        <h1>Organic Volleyball Community Growth Assistant</h1>
+        <p class="lede">
+          Research, prioritize, draft, and log relationship-building with volleyball clubs,
+          coaches, programs, and creators. Human approval required before any Instagram action.
+        </p>
+      </div>
+      <nav class="header-actions" aria-label="Primary actions">
+        <a class="button ghost" href="./index.html">Reel QA</a>
+        <button class="button" id="export-json">Export JSON</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="rail" aria-label="Growth assistant sections">
+        <button class="rail-item active" data-tab="dashboard">Dashboard</button>
+        <button class="rail-item" data-tab="discover">Discovery</button>
+        <button class="rail-item" data-tab="accounts">Accounts</button>
+        <button class="rail-item" data-tab="queue">Daily Queue</button>
+        <button class="rail-item" data-tab="review">Review Desk</button>
+        <button class="rail-item" data-tab="log">Interaction Log</button>
+        <button class="rail-item" data-tab="governance">Governance</button>
+      </aside>
+
+      <section class="workspace">
+        <section class="tab-panel active" id="dashboard">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2>Relationship Pipeline</h2>
+            </div>
+            <button class="button small" id="build-queue">Build Today's Queue</button>
+          </div>
+
+          <div class="metrics-grid" id="metrics-grid"></div>
+
+          <div class="split">
+            <article class="card">
+              <div class="card-title">
+                <h3>Top Priorities</h3>
+                <span id="priority-count">0 ready</span>
+              </div>
+              <div class="compact-list" id="priority-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <h3>Community Pulse</h3>
+                <span>Manual notes</span>
+              </div>
+              <textarea id="community-pulse" class="notes-field" rows="9" placeholder="What are clubs and coaches posting about today? Tournaments, tryouts, commits, team wins, coaching clinics, parent chaos..."></textarea>
+              <p class="hint">Saved locally. Use this to guide tomorrow's comments and Reel ideas.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="discover">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Compliant Sources Only</p>
+              <h2>Discover 25 Accounts</h2>
+            </div>
+            <button class="button small" id="clear-import">Clear Import</button>
+          </div>
+
+          <article class="card daily-discovery-card">
+            <div>
+              <p class="eyebrow">One Click Daily Workflow</p>
+              <h3>Find 25 new volleyball accounts for today</h3>
+              <p class="body-copy">
+                Click once. The backend checks approved public sources, imports up to 25 new
+                club, coach, program, and volleyball-community candidates, then shows handles
+                for you to open and follow manually in Instagram.
+              </p>
+              <div class="quick-fields">
+                <label>
+                  Region focus
+                  <input id="quick-region" value="USA" placeholder="USA, Texas, Southeast..." />
+                </label>
+                <label>
+                  Optional focus
+                  <input id="quick-focus" placeholder="clubs, coaches, California, juniors..." />
+                </label>
+              </div>
+              <p class="hint">No Instagram login. No automated follows, likes, comments, DMs, or scraping.</p>
+            </div>
+            <div class="daily-discovery-action">
+              <button class="button big" id="discover-25">Discover 25 Accounts</button>
+              <button class="button ghost" id="copy-daily-output">Copy Daily Brief</button>
+            </div>
+          </article>
+
+          <div class="discovery-status" id="discovery-status"></div>
+          <div class="daily-results" id="daily-results"></div>
+
+          <details class="advanced-discovery">
+            <summary>Advanced seed import and manual account entry</summary>
+          <div class="split">
+            <article class="card">
+              <h3>Add One Account</h3>
+              <form id="account-form" class="form-grid">
+                <label>
+                  Instagram handle
+                  <input name="handle" required placeholder="@clubvolleyball" />
+                </label>
+                <label>
+                  TikTok username
+                  <input name="tiktok" placeholder="@clubvolleyball" />
+                </label>
+                <label>
+                  Display name
+                  <input name="displayName" placeholder="Club or coach name" />
+                </label>
+                <label>
+                  Category
+                  <select name="category"></select>
+                </label>
+                <label>
+                  Region
+                  <input name="region" placeholder="City, State or region" />
+                </label>
+                <label>
+                  Organization
+                  <input name="organization" placeholder="Club, school, program" />
+                </label>
+                <label>
+                  Volleyball level
+                  <select name="level"></select>
+                </label>
+                <label>
+                  Public website
+                  <input name="website" placeholder="https://..." />
+                </label>
+                <label>
+                  Follower count
+                  <input name="followers" type="number" min="0" placeholder="Optional" />
+                </label>
+                <label>
+                  Recent post note
+                  <textarea name="recentPost" rows="3" placeholder="Example: 16U won gold, libero highlight, tryout reminder..."></textarea>
+                </label>
+                <label>
+                  Why this account matters
+                  <textarea name="why" rows="3" placeholder="Why we should build a relationship here"></textarea>
+                </label>
+                <label>
+                  Notes for reviewer
+                  <textarea name="notes" rows="3" placeholder="Tone, context, relationship notes"></textarea>
+                </label>
+                <label>
+                  Fit score
+                  <input name="fitScore" type="range" min="1" max="5" value="3" />
+                </label>
+                <div class="form-actions">
+                  <button class="button" type="submit">Save Account</button>
+                  <button class="button ghost" type="reset">Reset</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <h3>Compliant Discovery Backend</h3>
+              <p class="body-copy">
+                Paste seed handles, public source URLs, or search queries. The backend imports
+                public candidate profiles into the CRM for human review. It does not scrape
+                Instagram, log in, follow, like, comment, or DM.
+              </p>
+              <label class="stacked-label">
+                Region focus
+                <input id="discovery-region" placeholder="USA, Southeast, Texas, California..." />
+              </label>
+              <label class="stacked-label">
+                Seed handles or Instagram URLs
+                <textarea id="bulk-import" class="bulk-box" rows="5" placeholder="@exampleclub&#10;https://www.instagram.com/examplecoach/"></textarea>
+              </label>
+              <label class="stacked-label">
+                Public source URLs
+                <textarea id="source-urls" class="bulk-box" rows="5" placeholder="https://clubwebsite.com/contact&#10;https://tournamentdirectory.com/clubs"></textarea>
+              </label>
+              <label class="stacked-label">
+                Search queries
+                <textarea id="search-queries" class="bulk-box" rows="4" placeholder="volleyball club director USA&#10;Texas volleyball club Instagram&#10;girls volleyball academy Instagram"></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="button" id="run-discovery">Run Discovery</button>
+                <button class="button ghost" id="import-handles">Import Seeds Only</button>
+              </div>
+
+              <div class="search-links">
+                <h4>Starter Search Links</h4>
+                <div id="search-links"></div>
+              </div>
+            </article>
+          </div>
+          </details>
+        </section>
+
+        <section class="tab-panel" id="accounts">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Local Database</p>
+              <h2>Accounts</h2>
+            </div>
+            <div class="toolbar">
+              <input id="account-search" class="search" placeholder="Search handle, name, region..." />
+              <select id="category-filter"></select>
+            </div>
+          </div>
+          <article class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>TikTok</th>
+                    <th>Category</th>
+                    <th>Region</th>
+                    <th>Fit</th>
+                    <th>Status</th>
+                    <th>Next Step</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="accounts-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-panel" id="queue">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">10-25 Accounts Max</p>
+              <h2>Daily Review Queue</h2>
+            </div>
+            <div class="toolbar">
+              <button class="button small" id="rebuild-queue">Rebuild Queue</button>
+              <button class="button ghost small" id="clear-queue">Clear Queue</button>
+            </div>
+          </div>
+          <div class="queue-grid" id="queue-list"></div>
+        </section>
+
+        <section class="tab-panel" id="review">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Human Review Required</p>
+              <h2>Review Desk</h2>
+            </div>
+            <select id="review-select"></select>
+          </div>
+
+          <div class="split review-split">
+            <article class="card" id="review-card"></article>
+            <article class="card">
+              <div class="card-title">
+                <h3>Draft Comment Options</h3>
+                <button class="button small" id="refresh-drafts">Refresh Drafts</button>
+              </div>
+              <div id="comment-drafts" class="draft-list"></div>
+              <p class="warning">
+                Drafts are suggestions only. A human must edit for specificity, approve,
+                and manually post inside Instagram.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="log">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Manual Actions Only</p>
+              <h2>Interaction Log</h2>
+            </div>
+          </div>
+
+          <div class="split">
+            <article class="card">
+              <h3>Log a Manual Interaction</h3>
+              <form id="interaction-form" class="form-grid compact">
+                <label>
+                  Account
+                  <select name="accountId" required></select>
+                </label>
+                <label>
+                  Manual action
+                  <select name="action" required>
+                    <option>Reviewed profile</option>
+                    <option>Followed manually</option>
+                    <option>Liked one post manually</option>
+                    <option>Commented manually</option>
+                    <option>Saved for later</option>
+                    <option>Skipped</option>
+                    <option>Added to do-not-contact</option>
+                  </select>
+                </label>
+                <label>
+                  Outcome
+                  <select name="outcome">
+                    <option>Pending</option>
+                    <option>No response yet</option>
+                    <option>Replied</option>
+                    <option>Followed back</option>
+                    <option>Engaged with our content</option>
+                    <option>Not a fit</option>
+                  </select>
+                </label>
+                <label>
+                  Notes
+                  <textarea name="note" rows="4" placeholder="What happened? What should we remember?"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="button" type="submit">Log Manual Action</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card table-card">
+              <h3>Recent Activity</h3>
+              <div class="log-list" id="interaction-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="governance">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Account Safety</p>
+              <h2>Governance Checklist</h2>
+            </div>
+          </div>
+
+          <div class="governance-grid">
+            <article class="card">
+              <h3>Hard Boundaries</h3>
+              <ul class="check-list">
+                <li>No automated follows, likes, comments, DMs, or Simulator taps.</li>
+                <li>No unauthorized Instagram scraping, private APIs, or credentialed collection.</li>
+                <li>No direct messaging minors.</li>
+                <li>No repeated templates or first-touch app pitches.</li>
+                <li>No follow/unfollow tactics, engagement pods, fake accounts, or bought growth.</li>
+                <li>Stop immediately if Instagram shows warnings, restrictions, or challenges.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Comment Quality Gate</h3>
+              <ul class="check-list">
+                <li>Is the comment specific to the post?</li>
+                <li>Does it celebrate the athlete, coach, team, or moment first?</li>
+                <li>Would a real volleyball parent or coach say it?</li>
+                <li>Does it avoid asking for anything?</li>
+                <li>Is it different from comments used today?</li>
+                <li>Would we still be proud of it if screenshotted?</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Daily Output Standard</h3>
+              <ol class="number-list">
+                <li>10-25 accounts for manual review.</li>
+                <li>Top 5 priorities and why they matter.</li>
+                <li>Suggested authentic engagement for each account.</li>
+                <li>Three tailored comment drafts per selected account.</li>
+                <li>Accounts to avoid or revisit later.</li>
+                <li>Community pulse summary.</li>
+                <li>Reminder: Human approval required before any Instagram action.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input id="import-json-file" type="file" accept="application/json" hidden />
+    <script src="./growth.js"></script>
+  </body>
+</html>
